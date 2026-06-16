@@ -1,0 +1,29 @@
+/* App shell with sidebar */
+.app-shell { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; background: #f8fafc; }
+
+.app-sidebar { position: sticky; top: 0; align-self: start; height: 100vh; background: #ffffff; border-right: 1px solid #e5e7eb; padding: 20px 16px; display: flex; flex-direction: column; gap: 18px; }
+
+.sidebar-brand { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 10px; border-radius: 14px; background: #f3f4f6; border: 1px solid #e5e7eb; }
+.sidebar-brand img { width: 44px; height: 44px; object-fit: contain; }
+
+.sidebar-nav { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; color: #0f172a; text-decoration: none; border-radius: 10px; border: 1px solid transparent; font-weight: 600; }
+.nav-item:hover { background: #f3f4f6; border-color: #e5e7eb; }
+.nav-item.active { background: #eef2ff; color: var(--color-navy); border-color: #c7d2fe; }
+
+.nav-logout { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid #fee2e2; background: #fef2f2; color: #b91c1c; font-weight: 700; cursor: pointer; }
+.nav-logout:hover { background: #fee2e2; }
+
+.app-content { background: #ffffff; }
+.page-header { position: sticky; top: 0; z-index: 5; background: #ffffff; border-bottom: 1px solid #e5e7eb; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; }
+.page-header h1 { margin: 0; font-size: 22px; font-weight: 800; color: var(--color-navy); }
+.user-role-badge { padding: 0.5rem 1rem; background: linear-gradient(135deg, var(--color-navy), var(--color-navy-dark)); color: white; border-radius: 20px; font-size: 0.875rem; font-weight: 600; }
+.page-body { padding: 20px 22px; }
+
+/* Responsive: collapse sidebar */
+@media (max-width: 900px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .app-sidebar { position: static; height: auto; flex-direction: row; align-items: center; gap: 10px; }
+  .sidebar-nav { flex-direction: row; flex-wrap: wrap; }
+  .app-content { padding-top: 10px; }
+}
